@@ -3,6 +3,7 @@
 Webapp (PWA) til kunder hos Pladesmeden Bjergby. Ren HTML/CSS/JS – ingen build-trin.
 
 - **Bestil tid**: formularen sendes direkte til værkstedets mail via FormSubmit (formsubmit.co), med billeder vedhæftet. Første gang skal værkstedet klikke på aktiveringslinket i mailen fra FormSubmit.
+- **Send som SMS**: knap der åbner kundens SMS-app med bestillingen skrevet færdig til værkstedets nummer, så der kan svares direkte.
 - **Billeder**: kunden kan tilføje op til 6 billeder (gøres mindre automatisk, maks 10 MB i alt).
 - **Hjemmeskærm**: knap der installerer appen (Android) eller viser en vejledning med pil mod browserens knap (iPhone/iPad).
 - **Ring til os**: ringer direkte op.

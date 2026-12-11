@@ -168,6 +168,34 @@
     form.submit();
   });
 
+  // Send som SMS: kundens egen SMS-app åbner med bestillingen til værkstedets nummer, så Frank kan svare direkte
+  if (!V.telefon) $("smsKnap").classList.add("hidden");
+  $("smsKnap").addEventListener("click", () => {
+    const f = Object.fromEntries(new FormData($("bestilForm")));
+    const fejl = $("fejl");
+    if (!f.navn.trim()) {
+      fejl.textContent = "Skriv venligst dit navn først.";
+      fejl.classList.remove("hidden");
+      return;
+    }
+    fejl.classList.add("hidden");
+    const dato = f.dato ? new Date(f.dato + "T12:00").toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long" }) : "";
+    const linjer = [
+      `Hej ${V.kontakt || "Pladesmeden"}. Jeg vil gerne bestille tid.`,
+      `Navn: ${f.navn.trim()}`,
+      f.bil.trim() && `Bil: ${f.bil.trim()}`,
+      f.plade.trim() && `Nummerplade: ${pladeFormat(f.plade)}`,
+      `Opgave: ${f.opgave}`,
+      dato && `Ønsket dato: ${dato}`,
+      f.beskrivelse.trim() && `Beskrivelse: ${f.beskrivelse.trim()}`,
+    ].filter(Boolean);
+    const nr = "+45" + V.telefon.replace(/\D/g, "").replace(/^45(?=\d{8}$)/, "");
+    // iPhone bruger "&body=", Android "?body="
+    const skille = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "&" : "?";
+    $("smsInfo").classList.remove("hidden");
+    location.href = `sms:${nr}${skille}body=${encodeURIComponent(linjer.join("\n"))}`;
+  });
+
   // Tilbage fra FormSubmit: vis tak og fjern ?sendt=1 fra adressen
   if (new URLSearchParams(location.search).has("sendt")) {
     $("tak").classList.remove("hidden");
