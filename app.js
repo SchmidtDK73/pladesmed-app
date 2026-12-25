@@ -136,7 +136,8 @@
     };
     felt("_subject", `Tidsbestilling: ${f.opgave} – ${f.navn.trim()}`);
     felt("_template", "table");
-    felt("_captcha", "false");
+    felt("_captcha", "false"); // robotter fanges af det skjulte felt _honey
+    if (f._honey) felt("_honey", f._honey);
     felt("_next", `${location.origin}${location.pathname}?sendt=1`);
     felt("Navn", f.navn.trim());
     felt("Telefon", f.telefon.trim());
