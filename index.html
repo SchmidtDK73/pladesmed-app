@@ -41,9 +41,13 @@
     <!-- Bestil tid -->
     <section class="panel hidden" id="bestil">
       <h2>Bestil tid</h2>
-      <p class="hjaelp">Udfyld det du kan, og tilføj gerne billeder af skaden. Når du trykker <b>Send</b>, får vi din bestilling med det samme.</p>
+      <p class="hjaelp">Udfyld det du kan, og tilføj gerne billeder af bilen. Når du trykker <b>Send</b>, får vi din bestilling med det samme.</p>
       <form id="bestilForm" novalidate>
         <label>Navn<input name="navn" autocomplete="name" required></label>
+        <div class="to">
+          <label>Firma <span class="valgfri">(valgfri)</span><input name="firma" autocomplete="organization"></label>
+          <label>CVR-nr. <span class="valgfri">(valgfri)</span><input name="cvr" inputmode="numeric" autocomplete="off" placeholder="8 cifre"></label>
+        </div>
         <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>
         <label>Mail <span class="valgfri">(valgfri – så kan vi svare på mail)</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
         <div class="to">
@@ -52,9 +56,9 @@
         </div>
         <label>Hvad skal laves?<select name="opgave" id="opgave"></select></label>
         <label>Ønsket dato<input name="dato" type="date" id="dato"></label>
-        <label>Beskrivelse<textarea name="beskrivelse" rows="4" placeholder="Fortæl kort om skaden eller opgaven"></textarea></label>
+        <label>Beskrivelse<textarea name="beskrivelse" rows="4" placeholder="Fortæl kort, hvad der skal laves"></textarea></label>
         <div class="billeder">
-          <span class="felt">Billeder af skaden</span>
+          <span class="felt">Billeder af bilen</span>
           <label class="billedknap">
             <svg viewBox="0 0 24 24"><path d="M9 3h6l1.8 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.2L9 3Zm3 4.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
             Tilføj billeder
@@ -67,12 +71,7 @@
         <!-- Fælde til robotter: skjult for kunder. Er feltet udfyldt, smider FormSubmit bestillingen væk -->
         <input type="text" name="_honey" class="faelde" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="send" id="sendKnap">Send forespørgsel</button>
-        <p class="privatliv">Når du trykker <b>Send</b>, går dine oplysninger og billeder til værkstedets mail gennem tjenesten <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>. FormSubmit oplyser, at teksten gemmes i 30 dage, og at billeder ikke gemmes. Vil du undgå det, så ring, eller send en SMS.</p>
-        <button type="button" class="smsknap" id="smsKnap">
-          <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2Zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
-          Send som SMS i stedet
-        </button>
-        <p class="smsinfo hidden" id="smsInfo">Din SMS-app åbner med beskeden skrevet færdig – tryk send. Billeder kan du lægge på i beskeden.</p>
+        <p class="privatliv">Når du trykker <b>Send</b>, går dine oplysninger og billeder til værkstedets mail gennem tjenesten <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>. FormSubmit oplyser, at teksten gemmes i 30 dage, og at billeder ikke gemmes. Vil du undgå det, så ring i stedet.</p>
         <p class="ringhellere" id="ringHellere"></p>
       </form>
     </section>

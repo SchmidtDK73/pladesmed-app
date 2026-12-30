@@ -65,7 +65,7 @@
       c.height = Math.round(bmp.height * s);
       c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
       const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.82));
-      return blob ? new File([blob], `skade-${nr}.jpg`, { type: "image/jpeg" }) : fil;
+      return blob ? new File([blob], `billede-${nr}.jpg`, { type: "image/jpeg" }) : fil;
     } catch {
       return fil;
     }
@@ -116,6 +116,8 @@
     const visFejl = (t) => { fejl.textContent = t; fejl.classList.remove("hidden"); };
     if (!f.navn.trim() || !f.telefon.trim()) return visFejl("Skriv venligst navn og telefonnummer, så vi kan vende tilbage.");
     if (f.email.trim() && !e.target.email.checkValidity()) return visFejl("Mailadressen ser ikke rigtig ud.");
+    const cvr = f.cvr.replace(/^\s*DK/i, "").replace(/[\s.-]/g, "");
+    if (cvr && !/^\d{8}$/.test(cvr)) return visFejl("CVR-nummeret skal være på 8 cifre.");
     if (!V.email) return visFejl("Værkstedets mailadresse er ikke sat op endnu – ring i stedet.");
     const total = billeder.reduce((s, b) => s + b.size, 0);
     if (total > 9.5 * 1024 * 1024) return visFejl("Billederne fylder for meget. Fjern et eller to, og prøv igen.");
@@ -140,6 +142,8 @@
     if (f._honey) felt("_honey", f._honey);
     felt("_next", `${location.origin}${location.pathname}?sendt=1`);
     felt("Navn", f.navn.trim());
+    if (f.firma.trim()) felt("Firma", f.firma.trim());
+    if (cvr) felt("CVR", cvr);
     felt("Telefon", f.telefon.trim());
     if (f.email.trim()) felt("email", f.email.trim()); // FormSubmit bruger feltet "email" som Svar-til
     felt("Bil", f.bil.trim() || "-");
@@ -167,34 +171,6 @@
     $("sendKnap").textContent = "Sender …";
     document.body.append(form);
     form.submit();
-  });
-
-  // Send som SMS: kundens egen SMS-app åbner med bestillingen til værkstedets nummer, så Frank kan svare direkte
-  if (!V.telefon) $("smsKnap").classList.add("hidden");
-  $("smsKnap").addEventListener("click", () => {
-    const f = Object.fromEntries(new FormData($("bestilForm")));
-    const fejl = $("fejl");
-    if (!f.navn.trim()) {
-      fejl.textContent = "Skriv venligst dit navn først.";
-      fejl.classList.remove("hidden");
-      return;
-    }
-    fejl.classList.add("hidden");
-    const dato = f.dato ? new Date(f.dato + "T12:00").toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long" }) : "";
-    const linjer = [
-      `Hej ${V.kontakt || "Pladesmeden"}. Jeg vil gerne bestille tid.`,
-      `Navn: ${f.navn.trim()}`,
-      f.bil.trim() && `Bil: ${f.bil.trim()}`,
-      f.plade.trim() && `Nummerplade: ${pladeFormat(f.plade)}`,
-      `Opgave: ${f.opgave}`,
-      dato && `Ønsket dato: ${dato}`,
-      f.beskrivelse.trim() && `Beskrivelse: ${f.beskrivelse.trim()}`,
-    ].filter(Boolean);
-    const nr = "+45" + V.telefon.replace(/\D/g, "").replace(/^45(?=\d{8}$)/, "");
-    // iPhone bruger "&body=", Android "?body="
-    const skille = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "&" : "?";
-    $("smsInfo").classList.remove("hidden");
-    location.href = `sms:${nr}${skille}body=${encodeURIComponent(linjer.join("\n"))}`;
   });
 
   // Tilbage fra FormSubmit: vis tak og fjern ?sendt=1 fra adressen
