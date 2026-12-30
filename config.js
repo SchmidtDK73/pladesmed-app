@@ -12,7 +12,7 @@ window.VAERKSTED = {
 
   // Adressen på værkstedets eget Google-program (slutter med /exec). Se google/VEJLEDNING.md.
   // Er den tom, sendes bestillinger gennem FormSubmit.
-  bestilAdresse: "",
+  bestilAdresse: "https://script.google.com/macros/s/AKfycbwwkFKjgQvFHikXHyPiGcdb0WRf96YExQ6XGXTiR9d3XAzgZ7IofYkc0oF75TyH-ESl/exec",
 
   adresse: "Houmarksvej 130, 8981 Spentrup", // bruges til GPS
   // Præcis placering (fra OpenStreetMap). Bruges til vejvisning, kort og afstand.

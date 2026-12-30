@@ -2,10 +2,10 @@
 
 Webapp (PWA) til kunder hos Pladesmeden Bjergby. Ren HTML/CSS/JS – ingen build-trin.
 
-- **Bestil tid**: formularen sendes direkte til værkstedets mail via FormSubmit (formsubmit.co), med billeder vedhæftet. Første gang skal værkstedet klikke på aktiveringslinket i mailen fra FormSubmit.
-- **Skift til værkstedets Gmail**: `google/bestilling.gs` er et lille Google-program, der sender bestillingen fra værkstedets egen konto. Følg `google/VEJLEDNING.md`, og sæt adressen ind som `bestilAdresse` i `config.js`. Er feltet tomt, bruges FormSubmit. Teksten til kunden skifter selv.
-- **Oplysning til kunden**: under Send-knappen står, at bestillingen går gennem FormSubmit, og hvor længe den gemmes. Ret teksten, hvis tjenesten skiftes.
-- **Spamfilter**: det skjulte felt `_honey` fanger robotter. FormSubmits "jeg er ikke en robot"-trin (`_captcha`) er slået fra, fordi det ikke er afprøvet, om billeder kommer med igennem det.
+- **Bestil tid**: formularen sendes med billeder til værkstedets mail gennem værkstedets egen Gmail. Det klarer det lille Google-program `google/bestilling.gs`, som ligger i værkstedets Google-konto. Adressen står som `bestilAdresse` i `config.js`. Opsætning: `google/VEJLEDNING.md`.
+- **Reserve**: tømmes `bestilAdresse`, sendes bestillinger gennem FormSubmit (formsubmit.co), som har været ustabil.
+- **Oplysning til kunden**: under Send-knappen står, hvilken tjeneste bestillingen går gennem. Teksten skifter selv med `bestilAdresse`.
+- **Spamfilter**: det skjulte felt `_honey` fanger robotter.
 - **Firma og CVR**: valgfrie felter i bestillingen. CVR skal være 8 cifre og kommer kun med i mailen, hvis det er udfyldt.
 - **Billeder**: kunden kan tilføje op til 6 billeder (gøres mindre automatisk, maks 10 MB i alt).
 - **Hjemmeskærm**: knap der installerer appen (Android) eller viser en vejledning med pil mod browserens knap (iPhone/iPad).
