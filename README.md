@@ -36,3 +36,5 @@ Appen ligger på GitHub Pages. Åbn adressen i Safari og vælg Del → "Føj til
 ## QR-kode
 
 `qr/pladesmeden-qr.png` peger på appen. Logoet sidder i midten. Lav en ny med `swift tools/make_qr.swift <adresse> qr/pladesmeden-qr.png icons/logo.png`.
+
+`qr/pladesmeden-a4.pdf` er en plakat i A4 med samme kode, klar til print. Teksten rettes i `qr/a4.html`, som åbnes i Chrome og gemmes som PDF (telefon og adresse hentes ikke fra `config.js`).
