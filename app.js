@@ -103,7 +103,48 @@
     visMiniaturer();
   });
 
-  // Send direkte til værkstedet via FormSubmit (almindelig formular-afsendelse, som understøtter vedhæftede filer).
+  // Send gennem værkstedets eget Google-program (google/bestilling.gs), når adressen er sat i config.js
+  if (V.bestilAdresse) {
+    $("privatliv").innerHTML = "Når du trykker <b>Send</b>, går dine oplysninger og billeder til værkstedets mail gennem Google (Gmail).";
+  }
+  const base64 = (fil) => new Promise((ok, fejl) => {
+    const l = new FileReader();
+    l.onload = () => ok(l.result.slice(l.result.indexOf(",") + 1));
+    l.onerror = () => fejl(l.error);
+    l.readAsDataURL(fil);
+  });
+  const klarKnap = () => { $("sendKnap").disabled = false; $("sendKnap").textContent = "Send forespørgsel"; };
+  let sidst = { noegle: "", id: "" };
+  async function sendTilGoogle(felter, faelde, visFejl) {
+    $("sendKnap").disabled = true;
+    $("sendKnap").textContent = "Sender …";
+    const stop = new AbortController();
+    const ur = setTimeout(() => stop.abort(), 90000);
+    try {
+      // Samme bestilling beholder sit id ved nyt forsøg, så værkstedet ikke får den to gange
+      const noegle = JSON.stringify([felter, billeder.map((b) => [b.name, b.size, b.lastModified])]);
+      if (noegle !== sidst.noegle) sidst = { noegle, id: `${Date.now()}-${Math.random().toString(36).slice(2)}` };
+      const filer = await Promise.all(billeder.map(async (b) => ({ type: b.type || "image/heic", data: await base64(b) })));
+      // Ren tekst uden ekstra headere: Google svarer ikke på browserens forespørgsel om andet
+      const r = await fetch(V.bestilAdresse, { method: "POST", body: JSON.stringify({ id: sidst.id, faelde, felter, billeder: filer }), signal: stop.signal });
+      if (!(await r.json()).ok) throw new Error("afvist");
+      $("bestilForm").reset();
+      billeder = [];
+      visMiniaturer();
+      sidst = { noegle: "", id: "" };
+      $("bestil").classList.add("hidden");
+      document.querySelector('[data-vis="bestil"]').classList.remove("aktiv");
+      $("tak").classList.remove("hidden");
+      $("tak").scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch {
+      visFejl(`Bestillingen kunne ikke sendes. Tjek din forbindelse, og prøv igen${V.telefon ? `, eller ring på ${V.telefon}` : ""}.`);
+    } finally {
+      clearTimeout(ur);
+      klarKnap();
+    }
+  }
+
+  // Ellers via FormSubmit (almindelig formular-afsendelse, som understøtter vedhæftede filer).
   // FormSubmit sender en mail til V.email og sender kunden tilbage til appen med ?sendt=1.
   // Første gang skal værkstedet aktivere formularen via et link i en mail fra FormSubmit.
   if (V.telefon) {
@@ -124,6 +165,14 @@
     fejl.classList.add("hidden");
 
     const dato = f.dato ? new Date(f.dato + "T12:00").toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "Hurtigst muligt";
+    if (V.bestilAdresse) {
+      $("tak").classList.add("hidden");
+      sendTilGoogle({
+        Navn: f.navn.trim(), Firma: f.firma.trim(), CVR: cvr, Telefon: f.telefon.trim(), Mail: f.email.trim(),
+        Bil: f.bil.trim(), Nummerplade: pladeFormat(f.plade), Opgave: f.opgave, "Ønsket dato": dato, Beskrivelse: f.beskrivelse.trim(),
+      }, f._honey, visFejl);
+      return;
+    }
     const form = document.createElement("form");
     form.method = "POST";
     form.action = `https://formsubmit.co/${V.email}`;
@@ -179,10 +228,7 @@
     history.replaceState(null, "", location.pathname);
   }
   // Hvis man trykker Tilbage fra FormSubmit-siden, skal knappen virke igen
-  window.addEventListener("pageshow", () => {
-    $("sendKnap").disabled = false;
-    $("sendKnap").textContent = "Send forespørgsel";
-  });
+  window.addEventListener("pageshow", klarKnap);
 
   // Find vej
   const maal = harSted ? `${V.lat},${V.lon}` : V.adresse;

@@ -10,6 +10,10 @@ window.VAERKSTED = {
   telefon: "20 44 78 24",
   email: "pladesmeden.bjergby@gmail.com",   // bestillinger sendes hertil
 
+  // Adressen på værkstedets eget Google-program (slutter med /exec). Se google/VEJLEDNING.md.
+  // Er den tom, sendes bestillinger gennem FormSubmit.
+  bestilAdresse: "",
+
   adresse: "Houmarksvej 130, 8981 Spentrup", // bruges til GPS
   // Præcis placering (fra OpenStreetMap). Bruges til vejvisning, kort og afstand.
   lat: 56.523765,
