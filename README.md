@@ -33,6 +33,8 @@ python3 -m http.server 8791
 
 Appen ligger på GitHub Pages med domænet pladesmeden-bjergby.dk (filen `CNAME` må ikke slettes). Domænet er købt hos Simply.com i værkstedets navn. DNS hos Simply: fire A-records til GitHub (185.199.108.153, .109, .110 og .111) og `www` som CNAME til `schmidtdk73.github.io`. Den gamle adresse på github.io sender videre til domænet.
 
+Https er slået til ("Enforce HTTPS"), og GitHub fornyer selv certifikatet. Hænger det, så åbn Settings → Pages i browseren, og lad DNS-kontrollen køre færdig. Fjern ikke domænet.
+
 ## Ikoner
 
 `swift tools/make_icons.swift <logo-fil>` laver `icons/icon-*.png` ud fra bilen i logoet.
